@@ -52,7 +52,7 @@ create table if not exists public.invoices (
 create index if not exists invoices_issuer_date_idx on public.invoices(issuer_id, issue_date desc);
 
 -- RLS: estrictamente privado para administradores
-do $$
+do $do$
 declare t text;
 begin
   foreach t in array array['issuers','invoices']
@@ -61,7 +61,8 @@ begin
     execute format('drop policy if exists "admin all" on public.%I', t);
     execute format('create policy "admin all" on public.%I for all to authenticated using (public.is_admin()) with check (public.is_admin())', t);
   end loop;
-end $$;
+end
+$do$;
 
 revoke all on public.issuers, public.invoices from anon;
 
@@ -71,7 +72,7 @@ returns public.invoices
 language plpgsql
 security definer
 set search_path = ''
-as $$
+as $fn$
 declare
   v_issuer public.issuers;
   v_date date := coalesce((p->>'issue_date')::date, current_date);
@@ -132,7 +133,7 @@ begin
 
   return v_out;
 end;
-$$;
+$fn$;
 
 revoke all on function public.issue_invoice(jsonb) from public, anon;
 grant execute on function public.issue_invoice(jsonb) to authenticated;
