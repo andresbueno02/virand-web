@@ -1,7 +1,7 @@
 /* VirAnd — estilo A · Mediterráneo luminoso */
 :root{
-  --cream:#faf6ef; --paper:#fff; --ink:#2a3140; --muted:#6b7385;
-  --blue:#1f3a5f; --blue-dark:#162b49; --sand:#b08a4f; --line:#eadfcf;
+  --cream:#faf6ef; --paper:#fff; --ink:#2a3140; --muted:#5f6779;
+  --blue:#1f3a5f; --blue-dark:#162b49; --sand:#b08a4f; --sand-text:#85622a; --line:#eadfcf;
   --free:#2f7d5b; --busy:#c9c2b5;
   --radius:6px; --shadow:0 18px 40px rgba(30,50,80,.16);
   --serif:'Cormorant Garamond',Georgia,serif; --sans:'Inter',system-ui,sans-serif;
@@ -17,7 +17,7 @@ a{color:inherit}
 :focus-visible{outline:3px solid var(--sand);outline-offset:2px}
 .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .wrap{max-width:var(--max);margin:0 auto;padding:0 var(--gutter)}
-.eyebrow{font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--sand);font-weight:500}
+.eyebrow{font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--sand-text);font-weight:500}
 h1,h2,h3{font-family:var(--serif);font-weight:500;line-height:1.08;letter-spacing:.005em}
 h2{font-size:clamp(32px,5vw,46px)}
 .section{padding:72px 0}
@@ -77,7 +77,7 @@ h2{font-size:clamp(32px,5vw,46px)}
 .trust-bar svg{width:17px;height:17px;stroke:var(--sand);flex-shrink:0}
 @media(max-width:720px){.trust-bar{display:grid;grid-template-columns:1fr 1fr;gap:10px 12px;padding:12px 14px;font-size:12px}}
 .search label{display:block;padding:14px 18px 12px;border-right:1px solid var(--line);cursor:pointer}
-.search label span{display:block;font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--sand);font-weight:600;margin-bottom:2px}
+.search label span{display:block;font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--sand-text);font-weight:600;margin-bottom:2px}
 .search select,.search input{width:100%;border:0;background:transparent;font:inherit;font-size:15px;color:var(--ink);padding:2px 0;outline-offset:6px}
 .search .btn{border-radius:0;min-height:100%;padding:0 34px}
 @media(max-width:900px){
@@ -87,6 +87,18 @@ h2{font-size:clamp(32px,5vw,46px)}
   .search label:first-child{grid-column:1/-1}
   .search label:nth-child(4){grid-column:1/-1;border-right:0}
   .search .btn{grid-column:1/-1;min-height:52px}
+}
+
+@media(max-width:620px){
+  .hero{min-height:460px}
+  .hero img.bg,.hero picture{object-position:50% 50%}
+  .hero .wrap{padding-bottom:58px}
+  .hero h1{font-size:40px;margin:8px 0 10px}
+  .search-wrap{margin-top:-40px}
+  .search label{padding:8px 14px 6px}
+  .search label:nth-child(4){grid-column:auto;border-right:1px solid var(--line);border-bottom:0}
+  .search .btn{grid-column:auto;min-height:100%;padding:0 12px}
+  body.search-in-view .wa-float{opacity:0;visibility:hidden}
 }
 
 /* alojamientos */
@@ -111,7 +123,7 @@ h2{font-size:clamp(32px,5vw,46px)}
 .card .body{padding:18px 18px 18px;display:flex;flex-direction:column;gap:6px;flex:1}
 .card h3{font-size:24px;line-height:1.12}
 .card .meta{font-size:13px;color:var(--muted)}
-.card .zone{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--sand);font-weight:600}
+.card .zone{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--sand-text);font-weight:600}
 .chips{display:flex;flex-wrap:wrap;gap:6px;font-size:12px;color:var(--ink);margin-top:4px}
 .chips span{display:inline-flex;align-items:center;gap:5px;padding:3px 9px;border-radius:99px;background:#f7f2e8;border:1px solid rgba(176,138,79,.16)}
 .chips svg{width:14px;height:14px;stroke:var(--sand)}
@@ -179,7 +191,7 @@ h2{font-size:clamp(32px,5vw,46px)}
 .award-airbnb{background:linear-gradient(135deg,#fffdf9 0%,#faf4e8 100%)}
 .award-brand{display:inline-block;font-size:15px;font-weight:700;letter-spacing:-.01em;margin-bottom:4px}
 .award-brand.airbnb{color:#ff5a5f}
-.award-brand.booking{color:#7cc0ff}
+.award-brand.bcom{color:#7cc0ff}
 .award-card h3{font-family:var(--serif);font-size:28px;line-height:1.08;margin-bottom:6px}
 .award-sub{font-size:13px;color:var(--muted);line-height:1.45}
 .award-stars{display:flex;align-items:center;gap:8px;margin-top:10px;flex-wrap:wrap}
@@ -190,7 +202,7 @@ h2{font-size:clamp(32px,5vw,46px)}
 .award-center{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px 18px;border-left:1px solid var(--line);border-right:1px solid var(--line);background:var(--paper)}
 .award-mono{font-family:var(--serif);font-size:42px;line-height:1;color:var(--blue);letter-spacing:.04em;font-weight:500;margin-bottom:4px}
 .award-center strong{font-size:12px;letter-spacing:.22em;color:var(--ink);font-weight:600}
-.award-center strong small{color:var(--sand);font-weight:500}
+.award-center strong small{color:var(--sand-text);font-weight:500}
 .award-host{margin-top:10px;font-size:13px;font-weight:600;color:var(--blue)}
 .award-role{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-top:2px}
 .award-booking{background:linear-gradient(135deg,#132c5c 0%,#1f3a5f 100%);color:#fff;border-left:3px solid #d8b26a}
@@ -259,7 +271,7 @@ h2{font-size:clamp(32px,5vw,46px)}
 .booking .price{margin-bottom:12px}
 .booking .sel{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0}
 .booking .sel div{border:1px solid var(--line);border-radius:var(--radius);padding:8px 12px;font-size:14px}
-.booking .sel small{display:block;font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--sand);font-weight:600}
+.booking .sel small{display:block;font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--sand-text);font-weight:600}
 .booking .pax{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;font-size:14px}
 .booking .pax select{min-height:38px;border:1px solid var(--line);border-radius:var(--radius);padding:0 10px;font:inherit;background:var(--paper)}
 .booking .btn{width:100%}
@@ -333,7 +345,7 @@ body.modal-open .wa-float{display:none}
 .share-btn:hover{border-color:var(--sand)}
 .share-btn svg{width:15px;height:15px;stroke:var(--sand)}
 .cal-clear{display:inline-block;margin:4px 0 6px;font-size:12px;color:var(--blue);text-decoration:underline;text-underline-offset:3px}
-.cal-clear:hover{color:var(--sand)}
+.cal-clear:hover{color:var(--sand-text)}
 
 /* zoom galería + lightbox */
 .gallery img{cursor:zoom-in}

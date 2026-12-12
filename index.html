@@ -24,7 +24,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
-<link rel="preload" as="image" href="assets/img/hero-900.webp" imagesrcset="assets/img/hero-900.webp 900w, assets/img/hero-2000.webp 2000w" imagesizes="100vw">
+<link rel="preload" as="image" href="assets/img/hero-mobile.webp" media="(max-width:620px)">
+<link rel="preload" as="image" href="assets/img/hero-900.webp" imagesrcset="assets/img/hero-900.webp 900w, assets/img/hero-2000.webp 2000w" imagesizes="100vw" media="(min-width:621px)">
 <link rel="stylesheet" href="assets/css/style.css">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"LodgingBusiness","name":"VirAnd Luxury Rental","description":"Alquiler vacacional exclusivo en Málaga y la Costa del Sol.","areaServed":["Málaga","Torremolinos","Benalmádena"],"telephone":"+34654584843","sameAs":["https://www.instagram.com/alojamientos_luxy24/"],"url":"https://virandluxuryrental.com/","logo":"https://virandluxuryrental.com/assets/img/logo-512.png","image":"https://virandluxuryrental.com/assets/img/og-share.jpg"}
@@ -52,6 +53,7 @@
 <main>
 <section class="hero" aria-labelledby="h1">
   <picture>
+    <source media="(max-width:620px)" srcset="assets/img/hero-mobile.webp" type="image/webp">
     <source srcset="assets/img/hero-900.webp 900w, assets/img/hero-2000.webp 2000w" sizes="100vw" type="image/webp">
     <img class="bg" src="assets/img/hero-900.webp" alt="" fetchpriority="high">
   </picture>
@@ -164,7 +166,7 @@
 
       <div class="award-card award-booking">
         <div class="award-copy">
-          <span class="award-brand booking">Booking.com</span>
+          <span class="award-brand bcom">Booking.com</span>
           <h3 data-i18n="awards.bookingSub">Traveller Review Awards</h3>
           <p class="award-sub" data-i18n="awards.bookingNote">Basado en opiniones reales de huéspedes</p>
         </div>

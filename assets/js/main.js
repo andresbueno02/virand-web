@@ -6,7 +6,7 @@
 
   var st = {
     pricing: null, lang: 'es', dict: { es: {}, en: {} }, pisos: [], opiniones: [], faq: [], avail: null, availLoaded: false,
-    f: { zona: '', personas: 1, llegada: '', salida: '', orden: 'recomendado', servicios: [] },
+    f: { zona: '', personas: 0, llegada: '', salida: '', orden: 'recomendado', servicios: [] },
     modal: null, lb: false
   };
   var QUICK_SVCS = ['playa', 'piscina', 'parking', 'vistas-mar', 'jacuzzi', 'mascotas', 'llegada-autonoma'];
@@ -73,14 +73,14 @@
     z.innerHTML = '<option value="">' + esc(t('search.zone.all')) + '</option>' + zonas.map(function (n) { return '<option>' + esc(n) + '</option>'; }).join('');
     z.value = cur;
     var max = Math.max.apply(null, st.pisos.map(function (p) { return p.viajeros || 1; }).concat([2]));
-    var x = $('#fPax'), h = '';
+    var x = $('#fPax'), h = '<option value="0">' + esc(t('search.pax.any')) + '</option>';
     for (var n = 1; n <= max; n++) h += '<option value="' + n + '">' + esc(n === 1 ? t('search.pax.1') : t('search.pax.n', { n: n })) + '</option>';
     x.innerHTML = h; x.value = String(st.f.personas);
     var min = todayStr(); $('#fIn').min = min; $('#fOut').min = min;
   }
 
   function readSearch() {
-    st.f.zona = $('#fZone').value; st.f.personas = +$('#fPax').value || 1;
+    st.f.zona = $('#fZone').value; st.f.personas = +$('#fPax').value || 0;
     st.f.llegada = $('#fIn').value; st.f.salida = $('#fOut').value;
     if (st.f.llegada && st.f.salida && st.f.salida <= st.f.llegada) { st.f.salida = R.addDays(st.f.llegada, 1); $('#fOut').value = st.f.salida; }
     if (st.f.llegada) $('#fOut').min = R.addDays(st.f.llegada, 1);
@@ -236,7 +236,7 @@
       '<a class="btn btn-wa" id="mWa" target="_blank" rel="noopener">' + esc(t('detail.wa')) + '</a><p class="hint">' + esc(t('detail.hint')) + '</p></aside></div>' +
       '<div class="mbar" id="mbar"><div class="mbar-p" id="mbarPrice"></div><a class="btn btn-wa" id="mbarWa" target="_blank" rel="noopener">' + esc(t('detail.wa')) + '</a></div>';
 
-    var pax = $('#mPax'), h = ''; for (var n = 1; n <= p.viajeros; n++) h += '<option value="' + n + '">' + n + '</option>';
+    var pax = $('#mPax'), h = '<option value="0">' + esc(t('search.pax.any')) + '</option>'; for (var n = 1; n <= p.viajeros; n++) h += '<option value="' + n + '">' + n + '</option>';
     pax.innerHTML = h; pax.value = String(m.personas);
     pax.onchange = function () { m.personas = +pax.value; updateBooking(); };
 
@@ -352,8 +352,8 @@
   /* ---------- eventos ---------- */
   $('#cards').addEventListener('click', function (e) {
     if (e.target.closest('#resetFilters')) {
-      st.f = { zona: '', personas: 1, llegada: '', salida: '', orden: 'recomendado', servicios: [] };
-      $('#fZone').value = ''; $('#fPax').value = '1'; $('#fIn').value = ''; $('#fOut').value = ''; $('#fSort').value = 'recomendado';
+      st.f = { zona: '', personas: 0, llegada: '', salida: '', orden: 'recomendado', servicios: [] };
+      $('#fZone').value = ''; $('#fPax').value = '0'; $('#fIn').value = ''; $('#fOut').value = ''; $('#fSort').value = 'recomendado';
       $('#clearDates').hidden = true;
       renderServiceFilters(); renderList();
       return;
@@ -397,6 +397,9 @@
     renderList();
   });
   ['#fZone', '#fIn', '#fOut', '#fPax'].forEach(function (s) { $(s).addEventListener('change', readSearch); });
+    if (window.IntersectionObserver) new IntersectionObserver(function (es) {
+      document.body.classList.toggle('search-in-view', es[0].isIntersecting);
+    }).observe($('#searchForm'));
   $('#searchForm').addEventListener('submit', function (e) { e.preventDefault(); readSearch(); $('#alojamientos').scrollIntoView(); });
   $('#fSort').addEventListener('change', function () { st.f.orden = this.value; renderList(); });
   $('#clearDates').addEventListener('click', function () { $('#fIn').value = ''; $('#fOut').value = ''; readSearch(); });
